@@ -1,6 +1,8 @@
 // Official Glossary & UI Translations for Crônicas de Valdris (PT-BR / EN / ES)
 // Separated cleanly from game rules and UI to mirror the Kotlin OfficialGlossary & AppLanguage layers.
 
+import { PWA_BUILD_VERSION } from '../version.js';
+
 export const LANGUAGES = {
   pt_br: { code: 'pt-BR', short: 'PT-BR', book1File: './data/felgrims_peak_pt_br.json', book2File: './data/book2_prologue_pt_br.json' },
   en:    { code: 'en',    short: 'EN',    book1File: './data/felgrims_peak_en.json',    book2File: './data/book2_prologue_en.json' },
@@ -249,7 +251,7 @@ export const STRINGS = {
     languageLabel: 'Idioma',
     resumeBtn: 'Voltar à Leitura',
     saveAndExit: 'Salvar e Voltar à Estante',
-    aboutTapHint: 'Crônicas de Valdris PWA • v1.0',
+    aboutTapHint: `Crônicas de Valdris · ${PWA_BUILD_VERSION}`,
     combatTitle: 'Combate',
     fastCombat: 'Acelerar',
     roundLabel: 'Rodada',
@@ -310,7 +312,7 @@ export const STRINGS = {
     closeBtn: 'Fechar',
     aboutPrivacyBtn: 'Sobre e Privacidade',
     aboutPrivacyTitle: 'Sobre e Privacidade',
-    aboutVersionSubtitle: 'Crônicas de Valdris · v1.0 · Livro I Incluso',
+    aboutVersionSubtitle: `Crônicas de Valdris · ${PWA_BUILD_VERSION} · Livro I Incluso`,
     privacyDataTitle: 'Dados Locais e Nuvem Opcional',
     privacyDataBody: 'No Modo Convidado, seus saves e preferências ficam salvos apenas no seu aparelho. Ao entrar opcionalmente com sua conta Google, armazenamos com segurança no Firebase Firestore seu identificador de conta, preferências de idioma/tema e progresso do jogo (atributos do herói, inventário, marcadores e vitórias).',
     privacyUsageTitle: 'Uso das Informações',
@@ -411,7 +413,7 @@ export const STRINGS = {
     languageLabel: 'Language',
     resumeBtn: 'Resume Reading',
     saveAndExit: 'Save & Return to Bookshelf',
-    aboutTapHint: 'Chronicles of Valdris PWA • v1.0',
+    aboutTapHint: `Chronicles of Valdris · ${PWA_BUILD_VERSION}`,
     combatTitle: 'Combat',
     fastCombat: 'Fast',
     roundLabel: 'Round',
@@ -472,7 +474,7 @@ export const STRINGS = {
     closeBtn: 'Close',
     aboutPrivacyBtn: 'About & Privacy',
     aboutPrivacyTitle: 'About & Privacy',
-    aboutVersionSubtitle: 'Chronicles of Valdris · v1.0 · Book I Included',
+    aboutVersionSubtitle: `Chronicles of Valdris · ${PWA_BUILD_VERSION} · Book I Included`,
     privacyDataTitle: 'Local & Optional Cloud Data',
     privacyDataBody: 'In Guest Mode, your saves and preferences stay solely on your device. When you optionally sign in with Google, we store your account ID, language/theme preferences, and game saves (hero attributes, inventory, bookmarks, and victories) securely in Firebase Firestore.',
     privacyUsageTitle: 'How Data Is Used',
@@ -573,7 +575,7 @@ export const STRINGS = {
     languageLabel: 'Idioma',
     resumeBtn: 'Volver a la Lectura',
     saveAndExit: 'Guardar y Volver a la Estantería',
-    aboutTapHint: 'Crónicas de Valdris PWA • v1.0',
+    aboutTapHint: `Crónicas de Valdris · ${PWA_BUILD_VERSION}`,
     combatTitle: 'Combate',
     fastCombat: 'Acelerar',
     roundLabel: 'Ronda',
@@ -634,7 +636,7 @@ export const STRINGS = {
     closeBtn: 'Cerrar',
     aboutPrivacyBtn: 'Acerca y Privacidad',
     aboutPrivacyTitle: 'Acerca y Privacidad',
-    aboutVersionSubtitle: 'Crónicas de Valdris · v1.0 · Libro I Incluido',
+    aboutVersionSubtitle: `Crónicas de Valdris · ${PWA_BUILD_VERSION} · Libro I Incluido`,
     privacyDataTitle: 'Datos Locales y Nube Opcional',
     privacyDataBody: 'En Modo Invitado, tus partidas y preferencias permanecen solo en tu dispositivo. Al iniciar sesión opcionalmente con Google, guardamos de forma segura en Firebase Firestore tu identificador de cuenta, preferencias de idioma/tema y partidas (atributos del héroe, inventario, marcadores y victorias).',
     privacyUsageTitle: 'Uso de la Información',

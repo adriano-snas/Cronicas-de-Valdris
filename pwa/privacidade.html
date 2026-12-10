@@ -11,7 +11,7 @@
 <body>
   <main class="app-shell">
     <header class="card gold-border">
-      <span class="badge gold">CRÔNICAS DE VALDRIS • v1.0</span>
+      <span id="pwa-version-badge" class="badge gold" style="text-transform:none;">Crônicas de Valdris · valdris-pwa-v1.0.3</span>
       <h1 class="prose-title" style="margin-top:8px;">Sobre e Política de Privacidade</h1>
       <p class="muted" style="margin:0;">
         Crônicas de Valdris — Livro I: A Sombra sobre o Pico Felgrim (400 seções) e Prólogo Gratuito do Livro II: A Coroa de Cinzas e Brasas.
@@ -44,5 +44,10 @@
 
     <a class="btn btn-primary btn-full" href="./index.html">← Voltar para Crônicas de Valdris</a>
   </main>
+  <script type="module">
+    import { PWA_BUILD_VERSION } from './version.js';
+    const el = document.getElementById('pwa-version-badge');
+    if (el) el.textContent = `Crônicas de Valdris · ${PWA_BUILD_VERSION}`;
+  </script>
 </body>
 </html>

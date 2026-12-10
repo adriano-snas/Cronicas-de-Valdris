@@ -4,6 +4,7 @@
 //   2) Game engine & rules (./engine/mutation.js, ./engine/rules.js, ./engine/storage.js)
 //   3) Localization & Official Glossary (./i18n/strings.js)
 
+import { PWA_BUILD_VERSION } from './version.js';
 import { LANGUAGES, STRINGS, getItemInfo } from './i18n/strings.js';
 import {
   createMutationProfile,
@@ -528,7 +529,10 @@ function renderGateway() {
       <img src="./assets/images/hero_peak.jpg" alt="${escapeHtml(s.book1Title)}" />
       <div class="hero-overlay">
         <span class="hero-tag">${escapeHtml(s.seriesSubtitle)}</span>
-        <h1 class="hero-title">${escapeHtml(s.appName)}</h1>
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+          <h1 class="hero-title">${escapeHtml(s.appName)}</h1>
+          <span style="font-family:var(--font-mono);font-size:0.74rem;font-weight:700;color:#ffe5ae;background:rgba(18,15,13,0.68);border:1px solid rgba(212,167,86,0.55);padding:2px 8px;border-radius:999px;text-transform:none;letter-spacing:0.01em;">${escapeHtml(PWA_BUILD_VERSION)}</span>
+        </div>
         <p class="hero-sub">${escapeHtml(state.cloudUser ? s.onlineSyncBadge : s.offlineModeBadge)}</p>
       </div>
     </header>
