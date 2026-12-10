@@ -617,11 +617,13 @@ function renderGateway() {
       `;
     }).join('')}
 
-    ${!isStandaloneMode() ? `
-      <div style="text-align:center;margin-top:8px;">
-        <button class="btn btn-ghost" data-action="open-modal" data-modal="install">📲 ${escapeHtml(s.installTitle)}</button>
-      </div>
-    ` : ''}
+    <!-- Footer Actions: Install & About/Privacy -->
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+      ${!isStandaloneMode() ? `
+        <button class="btn btn-ghost btn-full" data-action="open-modal" data-modal="install">📲 ${escapeHtml(s.installTitle)}</button>
+      ` : ''}
+      <button class="btn btn-outline btn-full" data-action="open-modal" data-modal="about">🛡️ ${escapeHtml(s.aboutPrivacyBtn)}</button>
+    </div>
   `;
 }
 
@@ -1086,6 +1088,7 @@ function renderModal() {
 
       <div style="display:flex;flex-direction:column;gap:10px;">
         <button class="btn btn-primary btn-full" data-action="close-modal">▶ ${escapeHtml(s.resumeBtn)}</button>
+        <button class="btn btn-ghost btn-full" data-action="open-modal" data-modal="about">🛡️ ${escapeHtml(s.aboutPrivacyBtn)}</button>
         <button class="btn btn-outline btn-full" data-action="go-gateway">🏠 ${escapeHtml(s.saveAndExit)}</button>
       </div>
 
@@ -1093,6 +1096,31 @@ function renderModal() {
       <p class="muted" style="text-align:center;margin:0;cursor:pointer;user-select:none;" data-action="about-tap">
         ${escapeHtml(s.aboutTapHint)}
       </p>
+    `;
+  } else if (state.modal === 'about') {
+    title = `🛡️ ${s.aboutPrivacyTitle}`;
+    body = `
+      <p class="muted" style="margin:0 0 14px;color:var(--gold);font-weight:700;cursor:pointer;user-select:none;" data-action="about-tap">
+        ${escapeHtml(s.aboutVersionSubtitle)}
+      </p>
+      <div class="card">
+        <p class="section-heading" style="margin-top:0;">☁️ ${escapeHtml(s.privacyDataTitle)}</p>
+        <p style="margin:0;font-size:0.9rem;">${escapeHtml(s.privacyDataBody)}</p>
+      </div>
+      <div class="card emerald-border">
+        <p class="section-heading" style="margin-top:0;color:var(--emerald);">✓ ${escapeHtml(s.privacyUsageTitle)}</p>
+        <p style="margin:0;font-size:0.9rem;">${escapeHtml(s.privacyUsageBody)}</p>
+      </div>
+      <div class="card">
+        <p class="section-heading" style="margin-top:0;">🗑️ ${escapeHtml(s.privacyControlTitle)}</p>
+        <p style="margin:0;font-size:0.9rem;">${escapeHtml(s.privacyControlBody)}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+        <a class="btn btn-ghost btn-full" href="./privacidade.html" target="_blank" rel="noopener noreferrer">
+          📄 ${escapeHtml(s.privacyFullPageLink)}
+        </a>
+        <button class="btn btn-primary btn-full" data-action="close-modal">${escapeHtml(s.closeBtn)}</button>
+      </div>
     `;
   } else if (state.modal === 'install') {
     title = `📲 ${s.installModalTitle}`;

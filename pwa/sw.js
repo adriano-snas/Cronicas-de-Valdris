@@ -1,8 +1,9 @@
-const CACHE_VERSION = 'valdris-pwa-v1.0.0';
+const CACHE_VERSION = 'valdris-pwa-v1.0.1';
 
 const CORE_ASSETS = [
   './',
   './index.html',
+  './privacidade.html',
   './manifest.webmanifest',
   './styles.css',
   './app.js',
