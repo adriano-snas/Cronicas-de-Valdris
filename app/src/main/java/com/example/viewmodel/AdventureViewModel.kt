@@ -103,6 +103,16 @@ data class JournalEntry(
     val title: String,
 )
 
+data class GoldLedgerEntry(
+    val sectionId: Int,
+    val displaySectionNumber: Int = sectionId,
+    val title: String,
+    val itemIds: List<String> = emptyList(),
+    val delta: Int,
+    val balanceAfter: Int,
+    val isInitial: Boolean = false,
+)
+
 data class AdventureUiState(
     val screen: AppScreen = AppScreen.GATEWAY,
     val isLoadingCloud: Boolean = true,
@@ -117,6 +127,7 @@ data class AdventureUiState(
     val runMutation: RunMutationProfile? = null,
     val currentSection: StorySection? = null,
     val journalEntries: List<JournalEntry> = emptyList(),
+    val goldLedgerEntries: List<GoldLedgerEntry> = emptyList(),
     val language: AppLanguage = AppLanguage.defaultFromDevice(),
     val themeMode: ThemeMode = ThemeMode.TORCHLIGHT_DARK,
     val creation: CharacterCreationState = CharacterCreationState(),
@@ -255,6 +266,44 @@ class AdventureViewModel(
             }
     }
 
+    private fun buildGoldLedgerEntries(
+        save: AdventureSave?,
+        mutation: RunMutationProfile?,
+        isPrologue: Boolean = false,
+    ): List<GoldLedgerEntry> {
+        val sections = activeSectionsMap(isPrologue)
+        if (save == null) return emptyList()
+        val entries = mutableListOf(
+            GoldLedgerEntry(
+                sectionId = 1,
+                displaySectionNumber = 1,
+                title = "",
+                delta = 10,
+                balanceAfter = 10,
+                isInitial = true,
+            ),
+        )
+        var runningBalance = 10
+        for (idLong in save.claimedSectionIds) {
+            val sec = sections[idLong.toInt()] ?: continue
+            val delta = sec.effects.goldDelta
+            if (delta != 0) {
+                runningBalance = (runningBalance + delta).coerceAtLeast(0)
+                entries.add(
+                    GoldLedgerEntry(
+                        sectionId = sec.id,
+                        displaySectionNumber = if (isPrologue) sec.id else (mutation?.displayNumber(sec.id) ?: sec.id),
+                        title = sec.title,
+                        itemIds = sec.effects.addItems,
+                        delta = delta,
+                        balanceAfter = runningBalance,
+                    ),
+                )
+            }
+        }
+        return entries.reversed()
+    }
+
     private suspend fun loadBookEdition(lang: AppLanguage) {
         bookSections = bookRepository.loadBook(lang)
         bookTwoPrologueSections = bookRepository.loadBookTwoPrologue(lang)
@@ -267,6 +316,7 @@ class AdventureViewModel(
                     it.copy(
                         currentSection = sec,
                         journalEntries = buildJournalEntries(pSave, null, isPrologue = true),
+                        goldLedgerEntries = buildGoldLedgerEntries(pSave, null, isPrologue = true),
                     )
                 }
             }
@@ -280,6 +330,7 @@ class AdventureViewModel(
                         runMutation = mutation,
                         currentSection = sec,
                         journalEntries = buildJournalEntries(active, mutation, isPrologue = false),
+                        goldLedgerEntries = buildGoldLedgerEntries(active, mutation, isPrologue = false),
                     )
                 }
             }
@@ -357,6 +408,7 @@ class AdventureViewModel(
                                 runMutation = mutation,
                                 currentSection = sec,
                                 journalEntries = buildJournalEntries(resolvedActive, mutation, isPrologue = false),
+                                goldLedgerEntries = buildGoldLedgerEntries(resolvedActive, mutation, isPrologue = false),
                             )
                         }
                     }
@@ -573,6 +625,7 @@ class AdventureViewModel(
                     runMutation = mutation,
                     currentSection = sec,
                     journalEntries = buildJournalEntries(activeUpdated, mutation, isPrologue = false),
+                    goldLedgerEntries = buildGoldLedgerEntries(activeUpdated, mutation, isPrologue = false),
                     combat = initCombat,
                     luckTest = initLuck,
                     lastAppliedEffects = null,
@@ -658,6 +711,7 @@ class AdventureViewModel(
                 runMutation = if (isPrologue) it.runMutation else mutation,
                 currentSection = section,
                 journalEntries = buildJournalEntries(save, mutation, isPrologue = isPrologue),
+                goldLedgerEntries = buildGoldLedgerEntries(save, mutation, isPrologue = isPrologue),
                 combat = initCombat,
                 luckTest = initLuck,
                 lastAppliedEffects = appliedEffects,

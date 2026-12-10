@@ -78,6 +78,9 @@ export function createNewSave({
     items: startingItems,
     visitedSectionIds: [1],
     appliedEffectSections: [],
+    goldLedger: [
+      { sectionId: 1, delta: 10, balance: 10, kind: 'initial', title: null, items: [] },
+    ],
     enemiesDefeatedCount: 0,
     updatedAt: now,
   };
@@ -85,6 +88,9 @@ export function createNewSave({
 
 export function applySectionEntry(save, section) {
   if (!save || !section) return save;
+  const existingLedger = Array.isArray(save.goldLedger)
+    ? [...save.goldLedger]
+    : [{ sectionId: 1, delta: 10, balance: 10, kind: 'initial', title: null, items: [] }];
   const next = {
     ...save,
     currentSectionId: section.id,
@@ -93,6 +99,7 @@ export function applySectionEntry(save, section) {
       ? [...save.visitedSectionIds]
       : [...save.visitedSectionIds, section.id],
     appliedEffectSections: [...(save.appliedEffectSections || [])],
+    goldLedger: existingLedger,
     updatedAt: Date.now(),
   };
 
@@ -108,7 +115,17 @@ export function applySectionEntry(save, section) {
         }
       }
     }
-    if (ef.goldDelta) next.gold = Math.max(0, next.gold + ef.goldDelta);
+    if (ef.goldDelta) {
+      next.gold = Math.max(0, next.gold + ef.goldDelta);
+      next.goldLedger.push({
+        sectionId: section.id,
+        delta: ef.goldDelta,
+        balance: next.gold,
+        kind: ef.goldDelta < 0 ? 'spent' : 'found',
+        title: section.title || '',
+        items: Array.isArray(ef.addItems) ? [...ef.addItems] : [],
+      });
+    }
     if (ef.provisionsDelta) next.provisions = Math.max(0, next.provisions + ef.provisionsDelta);
     if (ef.staminaDelta) {
       next.currentStamina = Math.max(0, Math.min(next.initialStamina, next.currentStamina + ef.staminaDelta));
@@ -139,16 +156,68 @@ export function canTakeChoice(save, choice) {
   return true;
 }
 
-export function applyChoiceCosts(save, choice) {
-  const next = { ...save, items: [...save.items], updatedAt: Date.now() };
-  if (choice.requiredGold > 0) {
+export function applyChoiceCosts(save, choice, targetSection = null) {
+  const existingLedger = Array.isArray(save.goldLedger)
+    ? [...save.goldLedger]
+    : [{ sectionId: 1, delta: 10, balance: 10, kind: 'initial', title: null, items: [] }];
+  const next = {
+    ...save,
+    items: [...save.items],
+    goldLedger: existingLedger,
+    updatedAt: Date.now(),
+  };
+
+  // Prevent double-charging when the target section's effects.goldDelta already deducts the gold
+  const targetAlreadyDeductsGold = Boolean(
+    targetSection &&
+    !(save.appliedEffectSections || []).includes(choice.targetSection) &&
+    (targetSection.effects?.goldDelta || 0) < 0
+  );
+
+  if (choice.requiredGold > 0 && !targetAlreadyDeductsGold) {
     next.gold = Math.max(0, next.gold - choice.requiredGold);
+    next.goldLedger.push({
+      sectionId: choice.targetSection,
+      delta: -choice.requiredGold,
+      balance: next.gold,
+      kind: 'spent',
+      title: choice.label || '',
+      items: [],
+    });
   }
   if (choice.consumeItem && choice.requiredItemId) {
     const idx = next.items.indexOf(choice.requiredItemId);
     if (idx >= 0) next.items.splice(idx, 1);
   }
   return next;
+}
+
+export function buildGoldLedger(save, bookSectionsMap) {
+  if (!save) return [];
+  if (Array.isArray(save.goldLedger) && save.goldLedger.length > 0) {
+    return save.goldLedger;
+  }
+  // Reconstruct ledger for saves created before goldLedger tracking
+  const entries = [
+    { sectionId: 1, delta: 10, balance: 10, kind: 'initial', title: null, items: [] },
+  ];
+  let running = 10;
+  for (const secId of save.appliedEffectSections || []) {
+    const sec = bookSectionsMap?.get(secId);
+    const delta = sec?.effects?.goldDelta || 0;
+    if (delta !== 0) {
+      running = Math.max(0, running + delta);
+      entries.push({
+        sectionId: secId,
+        delta,
+        balance: running,
+        kind: delta < 0 ? 'spent' : 'found',
+        title: sec.title || '',
+        items: Array.isArray(sec.effects?.addItems) ? [...sec.effects.addItems] : [],
+      });
+    }
+  }
+  return entries;
 }
 
 export function applyEatProvision(save) {
@@ -376,7 +445,7 @@ export function runBalanceSimulation(bookSectionsMap, runs = 1000) {
       const keyed = pool.filter((c) => c.requiredItemId);
       const pickPool = keyed.length ? keyed : pool;
       const picked = pickPool[Math.floor(Math.random() * pickPool.length)];
-      save = applyChoiceCosts(save, picked);
+      save = applyChoiceCosts(save, picked, bookSectionsMap.get(picked.targetSection));
       save.currentSectionId = picked.targetSection;
     }
 

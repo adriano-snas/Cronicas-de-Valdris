@@ -104,6 +104,7 @@ import com.example.ui.components.ThemeTogglePill
 import com.example.ui.theme.LocalFelgrimAccents
 import com.example.viewmodel.CombatRoundPhase
 import com.example.viewmodel.CombatUiState
+import com.example.viewmodel.GoldLedgerEntry
 import com.example.viewmodel.JournalEntry
 import com.example.viewmodel.LuckTestUiState
 import com.example.viewmodel.RoundOutcome
@@ -115,6 +116,7 @@ fun StoryReaderScreen(
     save: AdventureSave?,
     section: StorySection?,
     journalEntries: List<JournalEntry>,
+    goldLedgerEntries: List<GoldLedgerEntry> = emptyList(),
     adventureCode: String?,
     isPrologueMode: Boolean,
     isSignedInWithGoogle: Boolean,
@@ -183,6 +185,7 @@ fun StoryReaderScreen(
         AdventureSheetDrawerContent(
             save = save,
             journalEntries = journalEntries,
+            goldLedgerEntries = goldLedgerEntries,
             adventureCode = adventureCode,
             isPrologueMode = isPrologueMode,
             isSignedInWithGoogle = isSignedInWithGoogle,

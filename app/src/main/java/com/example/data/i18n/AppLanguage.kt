@@ -307,6 +307,12 @@ data class AppStrings(
     val balanceSimCurrentLegacyWinners: String,
     val balanceSimSuggestedTitle: String,
     val balanceSimSuggestedNote: String,
+    // Visual Gold Ledger
+    val goldLedgerTitle: String,
+    val goldInitialLabel: String,
+    val goldTotalEarnedLabel: String,
+    val goldTotalSpentLabel: String,
+    val goldBalanceLabel: String,
 )
 
 fun stringsFor(lang: AppLanguage): AppStrings = when (lang) {
@@ -528,6 +534,11 @@ fun stringsFor(lang: AppLanguage): AppStrings = when (lang) {
         balanceSimCurrentLegacyWinners = "Current Hero Legacy (Of Winners)",
         balanceSimSuggestedTitle = "Suggested Calibration (10%–15% of Winners)",
         balanceSimSuggestedNote = "Preview only — thresholds are not modified automatically.",
+        goldLedgerTitle = "Gold Ledger (Spent & Found)",
+        goldInitialLabel = "Starting Purse",
+        goldTotalEarnedLabel = "Earned",
+        goldTotalSpentLabel = "Spent",
+        goldBalanceLabel = "Balance",
     )
 
     AppLanguage.ES -> AppStrings(
@@ -748,6 +759,11 @@ fun stringsFor(lang: AppLanguage): AppStrings = when (lang) {
         balanceSimCurrentLegacyWinners = "Legado Actual (De Vencedores)",
         balanceSimSuggestedTitle = "Calibración Sugerida (10%–15% de Vencedores)",
         balanceSimSuggestedNote = "Solo vista previa — los requisitos no se aplican automáticamente.",
+        goldLedgerTitle = "Registro de Oro (Gastos e Ingresos)",
+        goldInitialLabel = "Bolsa Inicial",
+        goldTotalEarnedLabel = "Ganado",
+        goldTotalSpentLabel = "Gastado",
+        goldBalanceLabel = "Saldo",
     )
 
     AppLanguage.PT_BR -> AppStrings(
@@ -968,6 +984,11 @@ fun stringsFor(lang: AppLanguage): AppStrings = when (lang) {
         balanceSimCurrentLegacyWinners = "Herança Hoje (Entre Vencedores)",
         balanceSimSuggestedTitle = "Calibração Sugerida (10%–15% dos Vencedores)",
         balanceSimSuggestedNote = "Apenas prévia — os requisitos atuais não foram alterados.",
+        goldLedgerTitle = "Extrato de Ouro (Gastos e Ganhos)",
+        goldInitialLabel = "Bolsa Inicial",
+        goldTotalEarnedLabel = "Ganho",
+        goldTotalSpentLabel = "Gasto",
+        goldBalanceLabel = "Saldo",
     )
 }
 

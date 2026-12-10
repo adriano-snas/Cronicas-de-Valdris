@@ -322,6 +322,7 @@ private fun OfflineFirstAdventureApp(
                     save = state.readerSave,
                     section = state.currentSection,
                     journalEntries = state.journalEntries,
+                    goldLedgerEntries = state.goldLedgerEntries,
                     adventureCode = state.currentAdventureCode,
                     isPrologueMode = state.isPrologueMode,
                     isSignedInWithGoogle = state.isSignedInWithGoogle,

@@ -68,6 +68,7 @@ import com.example.data.i18n.LocalStrings
 import com.example.data.model.AdventureSave
 import com.example.data.model.ThemeMode
 import com.example.ui.theme.LocalFelgrimAccents
+import com.example.viewmodel.GoldLedgerEntry
 import com.example.viewmodel.JournalEntry
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -75,6 +76,7 @@ import com.example.viewmodel.JournalEntry
 fun AdventureSheetDrawerContent(
     save: AdventureSave?,
     journalEntries: List<JournalEntry>,
+    goldLedgerEntries: List<GoldLedgerEntry> = emptyList(),
     adventureCode: String?,
     isPrologueMode: Boolean,
     isSignedInWithGoogle: Boolean,
@@ -268,6 +270,101 @@ fun AdventureSheetDrawerContent(
                                 modifier = Modifier.testTag("eat_provision_button"),
                             ) {
                                 Text(strings.eatProvisionButton, style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
+                }
+
+                // Visual Gold Ledger (Gastos e Ganhos)
+                if (goldLedgerEntries.isNotEmpty()) {
+                    val totalEarned = goldLedgerEntries.filter { it.delta > 0 }.sumOf { it.delta }
+                    val totalSpent = goldLedgerEntries.filter { it.delta < 0 }.sumOf { -it.delta }
+                    Text(
+                        strings.goldLedgerTitle.uppercase(),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = accents.gold,
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.testTag("gold_ledger_card"),
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Text(
+                                    "${strings.goldTotalEarnedLabel}: +$totalEarned",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = accents.emerald,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Text(
+                                    "${strings.goldTotalSpentLabel}: -$totalSpent",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = accents.crimson,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Text(
+                                    "${strings.goldBalanceLabel}: ${save.gold}",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = accents.gold,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            goldLedgerEntries.take(10).forEachIndexed { idx, entry ->
+                                val itemNames = entry.itemIds
+                                    .map { ItemCatalog.get(it).localizedName(lang) }
+                                    .joinToString(", ")
+                                val label = if (entry.isInitial) {
+                                    strings.goldInitialLabel
+                                } else {
+                                    val base = "§${entry.displaySectionNumber} · ${entry.title}"
+                                    if (itemNames.isNotEmpty()) "$base ($itemNames)" else base
+                                }
+                                val deltaColor = when {
+                                    entry.isInitial -> accents.gold
+                                    entry.delta < 0 -> accents.crimson
+                                    else -> accents.emerald
+                                }
+                                val deltaText = if (entry.delta > 0) "+${entry.delta}" else "${entry.delta}"
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = label,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                        )
+                                        Text(
+                                            text = "${strings.goldBalanceLabel}: ${entry.balanceAfter} ${strings.goldLabel}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = accents.mutedInk,
+                                        )
+                                    }
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(
+                                        text = deltaText,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = deltaColor,
+                                    )
+                                }
+                                if (idx < goldLedgerEntries.take(10).lastIndex) {
+                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                                }
                             }
                         }
                     }

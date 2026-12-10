@@ -17,6 +17,7 @@ import {
   applyDrinkPotion,
   applyEatProvision,
   applySectionEntry,
+  buildGoldLedger,
   canTakeChoice,
   createNewSave,
   evaluateHeroLegacy,
@@ -274,7 +275,8 @@ async function startBookTwoPrologueQuick() {
 async function handleChoiceClick(choiceIdx) {
   const choice = state.activeSection?.choices?.[choiceIdx];
   if (!choice || !canTakeChoice(state.activeSave, choice)) return;
-  const afterCosts = applyChoiceCosts(state.activeSave, choice);
+  const targetSection = state.activeBookMap?.get(choice.targetSection) || null;
+  const afterCosts = applyChoiceCosts(state.activeSave, choice, targetSection);
   await enterSection(afterCosts, choice.targetSection);
 }
 
@@ -902,7 +904,7 @@ function renderReader() {
     </header>
 
     <!-- Compact Hero Status Bar -->
-    <div class="stats-grid">
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
       <div class="stat-box">
         <span class="label">${escapeHtml(s.skill)}</span>
         <span class="value" style="color:var(--gold);">${save.currentSkill}${getBestWeaponBonus(save.items) > 0 ? `+${getBestWeaponBonus(save.items)}` : ''}</span>
@@ -916,10 +918,21 @@ function renderReader() {
         <span class="label">${escapeHtml(s.luck)}</span>
         <span class="value">${save.currentLuck}/${save.initialLuck}</span>
       </div>
+      <button class="stat-box" style="cursor:pointer;color:inherit;font-family:inherit;" data-action="open-modal" data-modal="sheet" aria-label="${escapeHtml(s.goldLedgerTitle)}">
+        <span class="label">🪙 ${escapeHtml(s.gold)}</span>
+        <span class="value" style="color:var(--gold);">${save.gold}</span>
+      </button>
     </div>
 
     <!-- Narrative Prose -->
     <article class="card">
+      ${sec.effects?.goldDelta ? `
+        <div style="margin-bottom:10px;">
+          <span class="badge ${sec.effects.goldDelta < 0 ? 'crimson' : 'emerald'}">
+            ${escapeHtml(sec.effects.goldDelta < 0 ? s.goldSpentBadge(sec.effects.goldDelta, save.gold) : s.goldFoundBadge(sec.effects.goldDelta, save.gold))}
+          </span>
+        </div>
+      ` : ''}
       <p class="prose-body">${escapeHtml(sec.narrative)}</p>
     </article>
 
@@ -1014,6 +1027,49 @@ function renderModal() {
       <button class="btn btn-emerald btn-full" style="margin-bottom:12px;" data-action="eat-provision" ${canEat ? '' : 'disabled'}>
         🍞 ${escapeHtml(s.eatProvision)}
       </button>
+
+      ${(() => {
+        const ledger = buildGoldLedger(save, state.activeBookMap);
+        const totalSpent = ledger.filter((e) => e.delta < 0).reduce((acc, e) => acc + Math.abs(e.delta), 0);
+        const totalEarned = ledger.filter((e) => e.delta > 0).reduce((acc, e) => acc + e.delta, 0);
+        const rows = [...ledger].reverse();
+        return `
+          <p class="section-heading">🪙 ${escapeHtml(s.goldLedgerTitle)}</p>
+          <div class="stats-grid" style="margin-bottom:10px;">
+            <div class="stat-box">
+              <span class="label">${escapeHtml(s.goldTotalEarned)}</span>
+              <span class="value" style="color:var(--emerald);font-size:1rem;">+${totalEarned}</span>
+            </div>
+            <div class="stat-box">
+              <span class="label">${escapeHtml(s.goldTotalSpent)}</span>
+              <span class="value" style="color:var(--crimson);font-size:1rem;">−${totalSpent}</span>
+            </div>
+            <div class="stat-box">
+              <span class="label">${escapeHtml(s.goldBalanceLabel)}</span>
+              <span class="value" style="color:var(--gold);font-size:1rem;">${save.gold}</span>
+            </div>
+          </div>
+          ${rows.map((entry) => {
+            const disp = state.activeProfile?.displayNumber(entry.sectionId) ?? entry.sectionId;
+            const rawSec = state.activeBookMap?.get(entry.sectionId);
+            const itemNames = (entry.items || []).map((id) => getItemInfo(id, state.prefs.lang).name).join(', ');
+            const label = entry.kind === 'initial'
+              ? s.goldInitialLabel
+              : `§${disp} · ${rawSec?.title || entry.title || ''}${itemNames ? ` (${itemNames})` : ''}`;
+            const badgeClass = entry.kind === 'initial' ? 'gold' : (entry.delta < 0 ? 'crimson' : 'emerald');
+            const deltaText = entry.delta > 0 ? `+${entry.delta}` : `${entry.delta}`;
+            return `
+              <div class="list-item">
+                <div style="min-width:0;flex:1;">
+                  <strong style="display:block;font-size:0.86rem;">${escapeHtml(label)}</strong>
+                  <span class="muted" style="font-size:0.78rem;">${escapeHtml(s.goldBalanceLabel)}: ${entry.balance} ${escapeHtml(s.gold)}</span>
+                </div>
+                <span class="badge ${badgeClass}" style="flex-shrink:0;font-size:0.8rem;">${deltaText} ${escapeHtml(s.gold)}</span>
+              </div>
+            `;
+          }).join('')}
+        `;
+      })()}
 
       <p class="section-heading">🧪 ${escapeHtml(s.potions)}</p>
       ${potions.length === 0 ? `<p class="muted">${escapeHtml(s.noPotions)}</p>` : potions.map((pid) => {
