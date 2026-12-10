@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#120f0d" />
+  <meta name="description" content="Crônicas de Valdris — Livro-jogo interativo de fantasia sombria com 400 seções, Crônica Mutável, combate rápido e funcionamento 100% offline." />
+
+  <!-- PWA Manifest & Adaptive Icons -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+
+  <!-- iPhone / iPad Standalone Web App Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Crônicas de Valdris" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+
+  <title>Crônicas de Valdris</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Animated Splash Screen -->
+  <div id="splash-screen" class="splash-screen" role="status" aria-label="Carregando Crônicas de Valdris">
+    <img class="splash-logo" src="./assets/icons/icon-192.png" alt="Brasão Crônicas de Valdris" />
+    <h1 class="splash-title">Crônicas de Valdris</h1>
+    <p class="splash-sub">A Sombra sobre o Pico Felgrim</p>
+  </div>
+
+  <!-- Main Reactive App Mount -->
+  <main id="app" class="app-shell"></main>
+
+  <!-- Fixed Bottom Navigation Bar (Reader Only: Ficha / Diário / Pausa) -->
+  <nav id="bottom-nav" class="bottom-nav" style="display: none;" aria-label="Menu do aventureiro"></nav>
+
+  <!-- Modal / Bottom Sheet Host -->
+  <div id="modal-root"></div>
+
+  <!-- Toast Host -->
+  <div id="toast-root" aria-live="polite"></div>
+
+  <!-- Optional: deployers may inject window.VALDRIS_FIREBASE_CONFIG before app.js for Google Cloud Sync -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

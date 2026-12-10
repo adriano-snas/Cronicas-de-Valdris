@@ -1,0 +1,164 @@
+{
+  "bookId": "book2_prologue",
+  "language": "pt_br",
+  "title": "A Coroa de Cinzas e Brasas — Prólogo Gratuito",
+  "sections": [
+    {
+      "id": 1,
+      "act": 1,
+      "location": "Valecarvalho",
+      "title": "Chuva de Cinzas Sombrias",
+      "narrative": "Semanas após a queda do Feiticeiro Malakor no topo do Pico Felgrim, cinzas cinzentas voltam a cair sobre os telhados de Valecarvalho. O Ancião Bram encontra você junto ao poço, apontando para um clarão carmesim que sobe do vale anão soterrado de Khaz-Varek. Rumores dizem que o Conclave das Cinzas rompeu um selo proibido sob a montanha. Antes de marchar ao norte, você pode falar com Maren na forja ou correr até a estrada onde os sinos anunciam um mensageiro ferido.",
+      "endingType": "NONE",
+      "choices": [
+        { "label": "Passar pela forja de Maren para recolher suprimentos antes de partir", "targetSection": 2 },
+        { "label": "Correr até a estrada do norte onde o mensageiro anão desabou", "targetSection": 3 }
+      ]
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "location": "Valecarvalho",
+      "title": "A Forja Fria de Maren",
+      "narrative": "Maren mergulha uma lasca incandescente de vidro vulcânico na calha de água e franze a testa. 'Esta brasa não veio do Pico Felgrim', murmura ela. 'O Conclave das Cinzas está reacendendo as fornalhas mortas de Khaz-Varek.' Ela entrega a você uma Poção de Vida sobressalente e um pacote de provisões, alertando para vigiar a ponte.",
+      "endingType": "NONE",
+      "effects": {
+        "addItems": ["health_potion"],
+        "provisionsDelta": 1
+      },
+      "choices": [
+        { "label": "Cortar caminho pelo pomar para socorrer o mensageiro anão ferido", "targetSection": 3 },
+        { "label": "Seguir direto pelo desfiladeiro rumo à Ponte das Cinzas", "targetSection": 4 }
+      ]
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "location": "Estrada do Norte",
+      "title": "O Mensageiro de Khaz-Varek",
+      "narrative": "Ao lado de uma carroça quebrada jaz um batedor anão chamuscado com as tranças do clã do norte de Torin. Ele agarra sua manga com os dedos marcados por queimaduras e coloca um pesado anel de bronze em sua palma: o Selo do Portão de Khaz-Varek. 'Os Arquiacólitos violaram a câmara inferior', sussurra ele. 'Leve o selo... impeça a Coroa de despertar.' Ele desmaia enquanto os aldeões o carregam de volta a Valecarvalho.",
+      "endingType": "NONE",
+      "effects": {
+        "addItems": ["khaz_varek_seal"]
+      },
+      "choices": [
+        { "label": "Avançar diretamente sobre a Ponte das Cinzas acima do abismo", "targetSection": 4 },
+        { "label": "Escalar a crista vulcânica estreita para contornar a sentinela da ponte", "targetSection": 5 }
+      ]
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "location": "A Ponte das Cinzas",
+      "title": "Sentinela do Conclave",
+      "narrative": "O ar tremula de calor sobre o arco de pedra que conduz a Khaz-Varek. Uma figura encapuzada com máscara de ferro incrustada de brasas bloqueia o centro da ponte, empunhando uma lâmina-turíbulo serrilhada. 'Ninguém entra na fornalha do Conclave das Cinzas', sibila o Acólito das Cinzas, lançando um véu de fagulhas contra o seu rosto!",
+      "endingType": "NONE",
+      "combat": {
+        "enemies": [
+          {
+            "name": "Acólito das Cinzas",
+            "title": "Batedor Jurado à Brasa",
+            "skill": 8,
+            "stamina": 8
+          }
+        ],
+        "canFleeAfterRound": 2,
+        "fleeNextSection": 5,
+        "winNextSection": 6
+      },
+      "choices": []
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "location": "Arco de Obsidiana Rachado",
+      "title": "A Cornija Quebradiça",
+      "narrative": "Você avança por uma borda de basalto enegrecido acima de uma ravina tomada por fumarolas de enxofre. No meio da travessia, um tremor sacode Khaz-Varek das profundezas, soltando lajes rumo ao abismo. Você salta para a borda oposta no instante em que a pedra cede sob o seu calcanhar.",
+      "endingType": "NONE",
+      "luckTest": {
+        "prompt": "Teste sua SORTE para superar a cornija de basalto sem escorregar para os fossos da fornalha.",
+        "luckySection": 6,
+        "unluckySection": 8
+      },
+      "choices": []
+    },
+    {
+      "id": 6,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "O Portão Soterrado de Khaz-Varek",
+      "narrative": "Diante de você ergue-se o portão colossal de Khaz-Varek, meio engolido por magma frio e dunas de cinza. As portas principais de bronze estão entreabertas, vazando luz carmesim da sala das fornalhas. À esquerda, uma comporta anã intacta exibe um encaixe circular à espera de um anel de bronze.",
+      "endingType": "NONE",
+      "choices": [
+        {
+          "label": "Encaixar o Selo do Portão de Khaz-Varek na comporta para entrar na câmara oculta",
+          "targetSection": 7,
+          "requiredItemId": "khaz_varek_seal"
+        },
+        {
+          "label": "Empunhar sua lâmina e atravessar direto para o Salão das Fornalhas",
+          "targetSection": 8
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "A Câmara da Comporta Anã",
+      "narrative": "O mecanismo gira com suavidade e revela uma cisterna fresca, poupada do fogo do Conclave. Beber da fonte subterrânea renova seu vigor, e dentro de um baú selado você encontra uma Poção de Vida intacta ao lado de um duto de inspeção que dá vista para a nave interna.",
+      "endingType": "NONE",
+      "effects": {
+        "staminaDelta": 4,
+        "luckDelta": 1,
+        "addItems": ["health_potion"]
+      },
+      "choices": [
+        { "label": "Descer ao Salão das Fornalhas para encarar seu guardião de frente", "targetSection": 8 },
+        { "label": "Rastejar pelo duto estreito diretamente até o Vestíbulo da Coroa", "targetSection": 9 }
+      ]
+    },
+    {
+      "id": 8,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "Guardião do Salão das Fornalhas",
+      "narrative": "Veios derretidos pulsam pelo chão de ferro do grande salão. Erguendo-se do fosso de escória com um estrondo metálico surge um autômato anão gigantesco corrompido por runas de brasa: uma Sentinela Forjada em Brasa. Sua fornalha peitoral ruge aberta enquanto ela ergue um martelo incandescente contra você!",
+      "endingType": "NONE",
+      "combat": {
+        "enemies": [
+          {
+            "name": "Sentinela Forjada em Brasa",
+            "title": "Autômato Corrompido da Fornalha",
+            "skill": 9,
+            "stamina": 10
+          }
+        ],
+        "canFleeAfterRound": 0,
+        "fleeNextSection": 8,
+        "winNextSection": 9
+      },
+      "choices": []
+    },
+    {
+      "id": 9,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "Vestíbulo da Coroa Rachada",
+      "narrative": "O silêncio cai atrás de você quando você alcança uma sacada de basalto sobre uma vasta caverna vulcânica. Lá embaixo, pontes de correntes de ferro convergem para um monólito negro erguido sobre fogo líquido: a Torre de Obsidiana. Três figuras encapuzadas cercam uma coroa flutuante de cinzas e brasas incandescentes, entoando um cântico que faz toda Valdris tremer.",
+      "endingType": "NONE",
+      "choices": [
+        { "label": "Avançar para a luz das tochas e enfrentar o presságio dos Arquiacólitos", "targetSection": 10 }
+      ]
+    },
+    {
+      "id": 10,
+      "act": 1,
+      "location": "Torre de Obsidiana",
+      "title": "O Despertar das Cinzas e Brasas",
+      "narrative": "Uma coluna de chamas carmesins irrompe pela Torre de Obsidiana, iluminando a caverna como uma segunda aurora. Lentamente, os três Arquiacólitos voltam seus rostos mascarados para a sua sacada. 'O vencedor do Feiticeiro Malakor chegou enfim', ecoa um coro de vozes pelas rochas. A grande ponte de obsidiana desce com um estrondo profundo, convocando você para a campanha completa de A Coroa de Cinzas e Brasas.",
+      "endingType": "VICTORY",
+      "choices": []
+    }
+  ]
+}

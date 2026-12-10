@@ -1,0 +1,164 @@
+{
+  "bookId": "book2_prologue",
+  "language": "en",
+  "title": "The Crown of Ash & Embers — Free Prologue",
+  "sections": [
+    {
+      "id": 1,
+      "act": 1,
+      "location": "Oakhaven",
+      "title": "Rain of Dark Cinders",
+      "narrative": "Weeks after Sorcerer Malakor fell atop Felgrim's Peak, grey cinders drift across the roofs of Oakhaven. Elder Bram meets you by the well, pointing toward a crimson glow rising from the sunken dwarven valley of Khaz-Varek. Rumors speak of the Ashen Conclave unsealing a forbidden relic beneath the mountain. Before departing north, you may visit Maren at the forge or race to the north road where bells ring for a wounded courier.",
+      "endingType": "NONE",
+      "choices": [
+        { "label": "Stop by Maren's forge to gather supplies before heading north", "targetSection": 2 },
+        { "label": "Hurry to the northern road where the dwarven courier collapsed", "targetSection": 3 }
+      ]
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "location": "Oakhaven",
+      "title": "Maren's Cold Forge",
+      "narrative": "Maren cools a glowing shard of volcanic glass in her water trough and frowns. 'This cinder did not blow from Felgrim's Peak,' she murmurs. 'The Ashen Conclave is stoking the dead furnaces of Khaz-Varek.' She presses a spare Health Potion and a bundle of trail rations into your pack, urging you to watch the bridge approaches.",
+      "endingType": "NONE",
+      "effects": {
+        "addItems": ["health_potion"],
+        "provisionsDelta": 1
+      },
+      "choices": [
+        { "label": "Cut across the orchard to reach the wounded dwarven courier", "targetSection": 3 },
+        { "label": "March straight up the canyon road toward the Ash Bridge", "targetSection": 4 }
+      ]
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "location": "Northern Road",
+      "title": "The Courier of Khaz-Varek",
+      "narrative": "Beside a broken cart lies a scorched dwarven scout wearing the clan braid of Torin's northern kin. He grips your sleeve with blistered fingers and presses a heavy bronze ring into your palm—the Khaz-Varek Gate Seal. 'The Arch-Acolytes broke the lower vault,' he rasps. 'Take the seal... keep the Crown from waking.' He slips into exhaustion as villagers carry him back toward Oakhaven.",
+      "endingType": "NONE",
+      "effects": {
+        "addItems": ["khaz_varek_seal"]
+      },
+      "choices": [
+        { "label": "Advance directly onto the Ash Bridge guarding the chasm", "targetSection": 4 },
+        { "label": "Climb the narrow volcanic ridge to bypass the bridge guard", "targetSection": 5 }
+      ]
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "location": "The Ash Bridge",
+      "title": "Sentry of the Conclave",
+      "narrative": "Heat shimmers above the stone arch leading into Khaz-Varek. A cloaked figure wearing an ember-crusted iron mask bars the center of the bridge, brandishing a serrated censer-blade. 'None pass into the kiln of the Ashen Conclave,' the Ashen Acolyte hisses, swinging a veil of sparks toward your face!",
+      "endingType": "NONE",
+      "combat": {
+        "enemies": [
+          {
+            "name": "Ashen Acolyte",
+            "title": "Cinder-Sworn Scout",
+            "skill": 8,
+            "stamina": 8
+          }
+        ],
+        "canFleeAfterRound": 2,
+        "fleeNextSection": 5,
+        "winNextSection": 6
+      },
+      "choices": []
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "location": "Cracked Obsidian Span",
+      "title": "The Brittle Ridge",
+      "narrative": "You edge along a shelf of blackened basalt overhanging a ravine choked with sulfur vents. Halfway across, a rumble shakes Khaz-Varek from below, sending loose slabs sliding toward the abyss. You leap for the far ledge as the rock beneath your heel snaps.",
+      "endingType": "NONE",
+      "luckTest": {
+        "prompt": "Test your LUCK to clear the collapsing basalt shelf without sliding into the furnace trenches.",
+        "luckySection": 6,
+        "unluckySection": 8
+      },
+      "choices": []
+    },
+    {
+      "id": 6,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "The Buried Gate of Khaz-Varek",
+      "narrative": "Before you rises the colossal gate of Khaz-Varek, half-swallowed by cooled magma and ash drifts. The main bronze doors hang ajar, spilling crimson furnace light from the hall beyond. To the left, an untouched dwarven sluice hatch bears a circular recess waiting for a bronze key-ring.",
+      "endingType": "NONE",
+      "choices": [
+        {
+          "label": "Press the Khaz-Varek Gate Seal into the sluice lock to enter the hidden dwarven vault",
+          "targetSection": 7,
+          "requiredItemId": "khaz_varek_seal"
+        },
+        {
+          "label": "Draw your blade and stride straight through the main Furnace Hall",
+          "targetSection": 8
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "The Dwarven Sluice Vault",
+      "narrative": "The sluice mechanism clicks open smoothly, revealing a cool cistern spared from the Conclave's fire. Drinking from the subterranean spring restores your vigor, and inside a sealed supply chest you discover a pristine Health Potion beside an inspection vent overlooking the inner sanctuary.",
+      "endingType": "NONE",
+      "effects": {
+        "staminaDelta": 4,
+        "luckDelta": 1,
+        "addItems": ["health_potion"]
+      },
+      "choices": [
+        { "label": "Drop down into the Furnace Hall to confront its guardian head-on", "targetSection": 8 },
+        { "label": "Crawl through the narrow vent directly to the Vestibule of the Crown", "targetSection": 9 }
+      ]
+    },
+    {
+      "id": 8,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "Guardian of the Furnace Hall",
+      "narrative": "Molten veins pulse across the iron floor of the great hall. Stepping from the slag pit with a deafening clang comes a towering dwarven automaton corrupted by cinder-runes—an Ember-Forged Sentinel. Its furnace chest roars open as it raises a glowing warhammer against you!",
+      "endingType": "NONE",
+      "combat": {
+        "enemies": [
+          {
+            "name": "Ember-Forged Sentinel",
+            "title": "Corrupted Kiln Automaton",
+            "skill": 9,
+            "stamina": 10
+          }
+        ],
+        "canFleeAfterRound": 0,
+        "fleeNextSection": 8,
+        "winNextSection": 9
+      },
+      "choices": []
+    },
+    {
+      "id": 9,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "Vestibule of the Cracked Crown",
+      "narrative": "Silence settles behind you as you step onto a basalt balcony overlooking a vast volcanic cavern. Far below, bridges of iron chains converge upon a black monolith rising out of liquid fire—the Obsidian Spire. Three hooded figures encircle a hovering circlet of white-hot ash and embers, chanting in unison as Valdris trembles.",
+      "endingType": "NONE",
+      "choices": [
+        { "label": "Step into the torchlight and face the omen of the Arch-Acolytes", "targetSection": 10 }
+      ]
+    },
+    {
+      "id": 10,
+      "act": 1,
+      "location": "Obsidian Spire",
+      "title": "The Awakening of Ash & Embers",
+      "narrative": "A pillar of crimson flame surges up the Obsidian Spire, illuminating the cavern like a second dawn. Slowly, the three Arch-Acolytes turn their masked faces upward toward your balcony. 'The slayer of Sorcerer Malakor arrives at last,' a chorus of voices echoes through the stone. The great obsidian bridge lowers with a thunderous grind—calling you into the full campaign of The Crown of Ash & Embers.",
+      "endingType": "VICTORY",
+      "choices": []
+    }
+  ]
+}

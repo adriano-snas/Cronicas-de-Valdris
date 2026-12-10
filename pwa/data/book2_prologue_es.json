@@ -1,0 +1,164 @@
+{
+  "bookId": "book2_prologue",
+  "language": "es",
+  "title": "La Corona de Cenizas y Brasas — Prólogo Gratuito",
+  "sections": [
+    {
+      "id": 1,
+      "act": 1,
+      "location": "Valroble",
+      "title": "Lluvia de Cenizas Oscuras",
+      "narrative": "Semanas después de que el Hechicero Malakor cayera en la cima del Pico Felgrim, cenizas grises caen sobre los tejados de Valroble. El Anciano Bram te aguarda junto al pozo y señala un resplandor carmesí que brota del valle enano hundido de Khaz-Varek. Los rumores aseguran que el Cónclave de Ceniza ha roto un sello prohibido bajo la montaña. Antes de partir al norte, puedes visitar a Maren en la forja o correr hacia el camino del norte donde doblan las campanas por un mensajero herido.",
+      "endingType": "NONE",
+      "choices": [
+        { "label": "Pasar por la forja de Maren para reunir provisiones antes de partir", "targetSection": 2 },
+        { "label": "Correr hacia el camino del norte donde cayó el mensajero enano", "targetSection": 3 }
+      ]
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "location": "Valroble",
+      "title": "La Fragua Fría de Maren",
+      "narrative": "Maren sumerge una esquirla incandescente de vidrio volcánico en su pila de agua y frunce el ceño. «Esta ceniza no sopló desde el Pico Felgrim», murmura. «El Cónclave de Ceniza está reavivando los hornos muertos de Khaz-Varek.» Te entrega una Poción de Vida de reserva y un atado de provisiones, advirtiéndote que vigiles el puente.",
+      "endingType": "NONE",
+      "effects": {
+        "addItems": ["health_potion"],
+        "provisionsDelta": 1
+      },
+      "choices": [
+        { "label": "Cruzar el huerto para auxiliar al mensajero enano herido", "targetSection": 3 },
+        { "label": "Marchar directo por el desfiladero hacia el Puente de Ceniza", "targetSection": 4 }
+      ]
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "location": "Camino del Norte",
+      "title": "El Mensajero de Khaz-Varek",
+      "narrative": "Junto a un carro destrozado yace un explorador enano chamuscado con las trenzas del clan norteño de Torin. Te sujeta la manga con dedos ampollados y deposita un pesado anillo de bronce en tu palma: el Sello del Portón de Khaz-Varek. «Los Archiacólitos abrieron la bóveda inferior», jadea. «Toma el sello... impide que despierte la Corona.» Cae rendido mientras los aldeanos lo llevan de regreso a Valroble.",
+      "endingType": "NONE",
+      "effects": {
+        "addItems": ["khaz_varek_seal"]
+      },
+      "choices": [
+        { "label": "Avanzar de frente hacia el Puente de Ceniza sobre la grieta", "targetSection": 4 },
+        { "label": "Trepar por la cornisa volcánica para rodear al centinela del puente", "targetSection": 5 }
+      ]
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "location": "El Puente de Ceniza",
+      "title": "Centinela del Cónclave",
+      "narrative": "El calor distorsiona el aire sobre el arco de piedra que conduce a Khaz-Varek. Una figura encapuchada con máscara de hierro cubierta de brasas bloquea el centro del puente, empuñando una hoja-incensario dentada. «Nadie entrará al horno del Cónclave de Ceniza», sisea el Acólito de Ceniza, lanzando una lluvia de chispas hacia tu rostro.",
+      "endingType": "NONE",
+      "combat": {
+        "enemies": [
+          {
+            "name": "Acólito de Ceniza",
+            "title": "Explorador de la Brasa",
+            "skill": 8,
+            "stamina": 8
+          }
+        ],
+        "canFleeAfterRound": 2,
+        "fleeNextSection": 5,
+        "winNextSection": 6
+      },
+      "choices": []
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "location": "Arco de Obsidiana Agrietado",
+      "title": "La Cornisa Quebradiza",
+      "narrative": "Avanzas pegado a un saliente de basalto ennegrecido sobre un barranco sofocado por respiraderos de azufre. A mitad de camino, un temblor sacude Khaz-Varek desde las profundidades y desprende lajas sueltas hacia el abismo. Saltas hacia el borde opuesto justo cuando la roca se quiebra bajo tu talón.",
+      "endingType": "NONE",
+      "luckTest": {
+        "prompt": "Prueba tu SUERTE para cruzar la cornisa de basalto sin resbalar hacia las fosas del horno.",
+        "luckySection": 6,
+        "unluckySection": 8
+      },
+      "choices": []
+    },
+    {
+      "id": 6,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "El Portón Sepultado de Khaz-Varek",
+      "narrative": "Ante ti se alza el colosal portón de Khaz-Varek, semienterrado por magma enfriado y dunas de ceniza. Las hojas principales de bronce están entreabiertas y derraman luz carmesí desde la sala del horno. A la izquierda, una compuerta enana intacta muestra una ranura circular esperando un anillo de bronce.",
+      "endingType": "NONE",
+      "choices": [
+        {
+          "label": "Encajar el Sello del Portón de Khaz-Varek en la compuerta para abrir la bóveda oculta",
+          "targetSection": 7,
+          "requiredItemId": "khaz_varek_seal"
+        },
+        {
+          "label": "Desenvainar tu arma y cruzar de frente hacia la Sala del Horno",
+          "targetSection": 8
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "La Bóveda de la Compuerta Enana",
+      "narrative": "El mecanismo gira con suavidad y descubre una cisterna fresca a salvo del fuego del Cónclave. Beber del manantial subterráneo renueva tus fuerzas, y en un cofre intacto hallas una Poción de Vida junto a un conducto de inspección que domina la cámara interior.",
+      "endingType": "NONE",
+      "effects": {
+        "staminaDelta": 4,
+        "luckDelta": 1,
+        "addItems": ["health_potion"]
+      },
+      "choices": [
+        { "label": "Descender a la Sala del Horno para enfrentar a su guardián de frente", "targetSection": 8 },
+        { "label": "Arrastrarte por el estrecho conducto directo al Vestíbulo de la Corona", "targetSection": 9 }
+      ]
+    },
+    {
+      "id": 8,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "Guardián de la Sala del Horno",
+      "narrative": "Venas fundidas laten sobre el suelo de hierro de la gran sala. Emergiendo del foso de escoria con un estruendo metálico aparece un colosal autómata enano corrompido por runas de ceniza: un Centinela Forjado en Brasa. Su pecho incandescente ruge al alzar un martillo de guerra contra ti.",
+      "endingType": "NONE",
+      "combat": {
+        "enemies": [
+          {
+            "name": "Centinela Forjado en Brasa",
+            "title": "Autómata Corrompido del Horno",
+            "skill": 9,
+            "stamina": 10
+          }
+        ],
+        "canFleeAfterRound": 0,
+        "fleeNextSection": 8,
+        "winNextSection": 9
+      },
+      "choices": []
+    },
+    {
+      "id": 9,
+      "act": 1,
+      "location": "Khaz-Varek",
+      "title": "Vestíbulo de la Corona Agrietada",
+      "narrative": "El silencio cae a tus espaldas cuando sales a un balcón de basalto sobre una inmensa caverna volcánica. Muy abajo, puentes de cadenas convergen en un monolito negro alzado sobre fuego líquido: la Aguja de Obsidiana. Tres figuras encapuchadas rodean una corona flotante de ceniza y brasas candentes, entonando un cántico que hace temblar a Valdris.",
+      "endingType": "NONE",
+      "choices": [
+        { "label": "Dar un paso hacia la luz de las antorchas y encarar el augurio de los Archiacólitos", "targetSection": 10 }
+      ]
+    },
+    {
+      "id": 10,
+      "act": 1,
+      "location": "Aguja de Obsidiana",
+      "title": "El Despertar de Cenizas y Brasas",
+      "narrative": "Una columna de llamas carmesí asciende por la Aguja de Obsidiana e ilumina la caverna como un segundo amanecer. Lentamente, los tres Archiacólitos alzan sus máscaras hacia tu balcón. «El vencedor del Hechicero Malakor llega por fin», resuena un coro de voces entre la piedra. El gran puente de obsidiana desciende con un crujido atronador, convocándote a la campaña completa de La Corona de Cenizas y Brasas.",
+      "endingType": "VICTORY",
+      "choices": []
+    }
+  ]
+}

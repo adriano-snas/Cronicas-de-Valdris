@@ -1,0 +1,196 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string &&
+             data.displayName.size() <= 80 &&
+             data.themeMode is string &&
+             (data.themeMode == 'PARCHMENT_LIGHT' || data.themeMode == 'TORCHLIGHT_DARK') &&
+             data.languageCode is string &&
+             (data.languageCode == 'en' || data.languageCode == 'es' || data.languageCode == 'pt-BR') &&
+             data.victoriesCount is int &&
+             data.victoriesCount >= 0 && data.victoriesCount <= 10000 &&
+             data.runsStartedCount is int &&
+             data.runsStartedCount >= 0 && data.runsStartedCount <= 10000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAdventureSave(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.slotName is string &&
+             data.slotName.size() >= 1 && data.slotName.size() <= 60 &&
+             data.heroName is string &&
+             data.heroName.size() >= 1 && data.heroName.size() <= 40 &&
+             data.activeSlot is bool &&
+             data.status is string &&
+             (data.status == 'IN_PROGRESS' || data.status == 'VICTORY' || data.status == 'DEFEATED') &&
+             data.currentSectionId is int &&
+             data.currentSectionId >= 1 && data.currentSectionId <= 400 &&
+             data.initialSkill is int &&
+             data.initialSkill >= 7 && data.initialSkill <= 15 &&
+             data.currentSkill is int &&
+             data.currentSkill >= 0 && data.currentSkill <= 20 &&
+             data.initialStamina is int &&
+             data.initialStamina >= 14 && data.initialStamina <= 30 &&
+             data.currentStamina is int &&
+             data.currentStamina >= 0 && data.currentStamina <= 30 &&
+             data.initialLuck is int &&
+             data.initialLuck >= 7 && data.initialLuck <= 20 &&
+             data.currentLuck is int &&
+             data.currentLuck >= 0 && data.currentLuck <= 20 &&
+             data.gold is int &&
+             data.gold >= 0 && data.gold <= 10000 &&
+             data.provisions is int &&
+             data.provisions >= 0 && data.provisions <= 50 &&
+             data.items is list &&
+             data.items.size() <= 60 &&
+             (data.items.size() == 0 || data.items[0] is string) &&
+             data.equippedWeaponId is string &&
+             data.equippedWeaponId.size() >= 1 && data.equippedWeaponId.size() <= 50 &&
+             data.weaponSkillBonus is int &&
+             data.weaponSkillBonus >= 0 && data.weaponSkillBonus <= 5 &&
+             data.visitedSectionIds is list &&
+             data.visitedSectionIds.size() <= 400 &&
+             (data.visitedSectionIds.size() == 0 || data.visitedSectionIds[0] is int) &&
+             data.claimedSectionIds is list &&
+             data.claimedSectionIds.size() <= 400 &&
+             (data.claimedSectionIds.size() == 0 || data.claimedSectionIds[0] is int) &&
+             data.defeatedCombatSectionIds is list &&
+             data.defeatedCombatSectionIds.size() <= 400 &&
+             (data.defeatedCombatSectionIds.size() == 0 || data.defeatedCombatSectionIds[0] is int) &&
+             data.resolvedLuckSectionIds is list &&
+             data.resolvedLuckSectionIds.size() <= 400 &&
+             (data.resolvedLuckSectionIds.size() == 0 || data.resolvedLuckSectionIds[0] is int) &&
+             data.enemiesDefeatedCount is int &&
+             data.enemiesDefeatedCount >= 0 && data.enemiesDefeatedCount <= 200 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- User Profile Collection ---
+    match /users/{userId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'themeMode', 'languageCode',
+                         'victoriesCount', 'runsStartedCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'themeMode', 'languageCode',
+                         'victoriesCount', 'runsStartedCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'themeMode', 'languageCode',
+                         'victoriesCount', 'runsStartedCount', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(userId);
+
+      // --- User Adventure Saves Subcollection ---
+      match /saves/{saveId} {
+        allow get: if isSignedIn() && request.auth.uid == userId && isValidId(userId) && isValidId(saveId);
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         request.auth.uid == userId &&
+                         isValidId(userId) &&
+                         isValidId(saveId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'slotName', 'heroName', 'activeSlot', 'status',
+                           'currentSectionId', 'initialSkill', 'currentSkill',
+                           'initialStamina', 'currentStamina', 'initialLuck', 'currentLuck',
+                           'gold', 'provisions', 'items', 'equippedWeaponId', 'weaponSkillBonus',
+                           'visitedSectionIds', 'claimedSectionIds', 'defeatedCombatSectionIds',
+                           'resolvedLuckSectionIds', 'enemiesDefeatedCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'slotName', 'heroName', 'activeSlot', 'status',
+                           'currentSectionId', 'initialSkill', 'currentSkill',
+                           'initialStamina', 'currentStamina', 'initialLuck', 'currentLuck',
+                           'gold', 'provisions', 'items', 'equippedWeaponId', 'weaponSkillBonus',
+                           'visitedSectionIds', 'claimedSectionIds', 'defeatedCombatSectionIds',
+                           'resolvedLuckSectionIds', 'enemiesDefeatedCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidAdventureSave(incoming());
+
+        allow update: if isSignedIn() &&
+                         request.auth.uid == userId &&
+                         isValidId(userId) &&
+                         isValidId(saveId) &&
+                         isValidAdventureSave(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().heroName == existing().heroName &&
+                         incoming().initialSkill == existing().initialSkill &&
+                         incoming().initialStamina == existing().initialStamina &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           // Action 1: Gameplay progress update (only allowed while IN_PROGRESS)
+                           (
+                             existing().status == 'IN_PROGRESS' &&
+                             incoming().diff(existing()).affectedKeys().hasOnly([
+                               'slotName', 'activeSlot', 'status', 'currentSectionId',
+                               'currentSkill', 'currentStamina', 'initialLuck', 'currentLuck',
+                               'gold', 'provisions', 'items', 'equippedWeaponId', 'weaponSkillBonus',
+                               'visitedSectionIds', 'claimedSectionIds', 'defeatedCombatSectionIds',
+                               'resolvedLuckSectionIds', 'enemiesDefeatedCount', 'updatedAt'
+                             ])
+                           ) ||
+                           // Action 2: Slot activation/renaming even on archived/terminal runs
+                           (
+                             incoming().status == existing().status &&
+                             incoming().diff(existing()).affectedKeys().hasOnly([
+                               'slotName', 'activeSlot', 'updatedAt'
+                             ])
+                           )
+                         );
+
+        allow delete: if isSignedIn() && request.auth.uid == userId && isValidId(userId) && isValidId(saveId);
+      }
+    }
+  }
+}

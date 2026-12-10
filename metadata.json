@@ -1,0 +1,6 @@
+{
+  "name": "Crônicas de Valdris",
+  "description": "Crônicas de Valdris — Dark Fantasy RPG Gamebook Collection featuring Book I (The Shadow Over Felgrim's Peak · 400 sections in EN/ES/PT-BR), orchestral soundtrack, animated dice combat, Adventure Sheet, and Google Sign-In cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

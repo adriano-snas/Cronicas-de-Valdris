@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores player preferences (theme mode, app language) and aggregate chronicle statistics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID matching the document path."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Adventurer display name shown in the gateway and drawer."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["PARCHMENT_LIGHT", "TORCHLIGHT_DARK"],
+          "description": "Selected reading theme preference."
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "es", "pt-BR"],
+          "description": "Selected trilingual UI and gamebook edition language."
+        },
+        "victoriesCount": {
+          "type": "integer",
+          "description": "Number of completed victories at Section 400."
+        },
+        "runsStartedCount": {
+          "type": "integer",
+          "description": "Total adventures embarked upon by this user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when profile was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "themeMode",
+        "languageCode",
+        "victoriesCount",
+        "runsStartedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdventureSave": {
+      "title": "AdventureSave",
+      "description": "Cloud-synced active quest or manual bookmark for The Shadow Over Felgrim's Peak.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching parent user document."
+        },
+        "slotName": {
+          "type": "string",
+          "description": "Label for the active adventure or bookmark slot."
+        },
+        "heroName": {
+          "type": "string",
+          "description": "Name of the player's hero."
+        },
+        "activeSlot": {
+          "type": "boolean",
+          "description": "Whether this save is the currently active adventure."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["IN_PROGRESS", "VICTORY", "DEFEATED"],
+          "description": "Lifecycle state of the adventure run."
+        },
+        "currentSectionId": {
+          "type": "integer",
+          "description": "Current numbered gamebook section between 1 and 400."
+        },
+        "initialSkill": {
+          "type": "integer",
+          "description": "Starting SKILL attribute rolled as 1d6 + 6."
+        },
+        "currentSkill": {
+          "type": "integer",
+          "description": "Current SKILL attribute."
+        },
+        "initialStamina": {
+          "type": "integer",
+          "description": "Starting STAMINA attribute rolled as 2d6 + 12."
+        },
+        "currentStamina": {
+          "type": "integer",
+          "description": "Current STAMINA health score."
+        },
+        "initialLuck": {
+          "type": "integer",
+          "description": "Starting LUCK attribute rolled as 1d6 + 6 (may increase via Luck Potion)."
+        },
+        "currentLuck": {
+          "type": "integer",
+          "description": "Current LUCK score, decremented by 1 per Luck Test."
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Gold pieces carried in the hero's purse."
+        },
+        "provisions": {
+          "type": "integer",
+          "description": "Remaining provision meals (+4 STAMINA each)."
+        },
+        "items": {
+          "type": "array",
+          "description": "Canonical item IDs carried in the Adventure Sheet inventory."
+        },
+        "equippedWeaponId": {
+          "type": "string",
+          "description": "Canonical ID of the currently equipped weapon."
+        },
+        "weaponSkillBonus": {
+          "type": "integer",
+          "description": "Bonus combat skill provided by the equipped weapon."
+        },
+        "visitedSectionIds": {
+          "type": "array",
+          "description": "Ordered history of unique section IDs visited during this run."
+        },
+        "claimedSectionIds": {
+          "type": "array",
+          "description": "Section IDs whose one-time loot or stat effects were already applied."
+        },
+        "defeatedCombatSectionIds": {
+          "type": "array",
+          "description": "Section IDs whose combat encounters have been overcome."
+        },
+        "resolvedLuckSectionIds": {
+          "type": "array",
+          "description": "Section IDs whose standalone Luck Tests have been resolved."
+        },
+        "enemiesDefeatedCount": {
+          "type": "integer",
+          "description": "Total foes vanquished during this adventure."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when run was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when run was last saved."
+        }
+      },
+      "required": [
+        "userId",
+        "slotName",
+        "heroName",
+        "activeSlot",
+        "status",
+        "currentSectionId",
+        "initialSkill",
+        "currentSkill",
+        "initialStamina",
+        "currentStamina",
+        "initialLuck",
+        "currentLuck",
+        "gold",
+        "provisions",
+        "items",
+        "equippedWeaponId",
+        "weaponSkillBonus",
+        "visitedSectionIds",
+        "claimedSectionIds",
+        "defeatedCombatSectionIds",
+        "resolvedLuckSectionIds",
+        "enemiesDefeatedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user preferences (theme, language) and aggregate stats."
+    },
+    "/users/{userId}/saves/{saveId}": {
+      "schema": { "$ref": "#/entities/AdventureSave" },
+      "description": "Per-user cloud-synced active adventure and manual bookmarks."
+    }
+  }
+}
